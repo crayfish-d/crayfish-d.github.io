@@ -235,11 +235,11 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--dim);font
 .tank .nm{overflow-wrap:break-word;hyphens:manual}
 /* ---- калькулятор межі Маневрів (23.11.2026) ---- */
 .mcalc{--ink:var(--fg,#ecebe2);--mute:var(--muted,#a3a596);--red:#e5573f;--green:#69c35a;color:var(--ink);margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
-.mcalc h2,.mcalc .mc-title{font-family:var(--f-disp,inherit);letter-spacing:.01em}
-.mcalc button{min-height:44px}
 .mcalc *{box-sizing:border-box;min-width:0}
 .mcalc .mc-band{max-width:none;padding:0 0 20px}
 .mcalc .mc-title{font-size:26px;margin:0 0 6px}
+.mcalc h2,.mcalc .mc-title{font-family:var(--f-disp,inherit);letter-spacing:.01em}
+.mcalc button{min-height:44px}
 .mcalc .mc-band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
 .mcalc h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
 .mcalc h2{font-size:22px;margin:0 0 12px}
@@ -270,6 +270,7 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--dim);font
 .mcalc th:first-child,.mcalc td:first-child{text-align:left}
 .mcalc th{font-size:13px;color:var(--mute);font-weight:600}
 .mcalc tr.mc-fc td{color:var(--mute)}
+.mcalc td small{font-size:12px;color:var(--mute)}
 .mcalc tr.mc-fc td.mc-v{color:var(--brass)}
 .mcalc .mc-scroll{overflow-x:auto}
 .mcalc details{margin-top:14px}
@@ -380,13 +381,13 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--dim);font
 <div class="mc-grid">
 <div class="mc-card">
  <h2>Цей івент: факт і прогноз по днях</h2>
- <div class="mc-scroll"><table><thead><tr><th>День</th><th>Дата</th><th>Межа</th><th>Приріст, очки</th><th>До вчора, %</th><th>Песимістично</th></tr></thead><tbody data-k="cur"></tbody></table></div>
- <p class="mc-note">Сірим - прогноз за медіаною. «Приріст» - скільки очок межа додала за день, «До вчора, %» - на скільки відсотків вона виросла від попереднього дня.</p>
+ <div class="mc-scroll"><table><thead><tr><th>День</th><th>Дата</th><th>Межа</th><th>Приріст, очки</th><th>Межа до вчора, %</th><th>Приріст до вчорашнього приросту</th><th>Песимістично</th></tr></thead><tbody data-k="cur"></tbody></table></div>
+ <p class="mc-note">Сірим - прогноз за медіаною. «Приріст» - скільки очок межа додала за день. «Межа до вчора» - на скільки відсотків виросла сама межа. «Приріст до вчорашнього приросту» - на скільки відсотків денний приріст більший (менший) за вчорашній: напр. 740 → 902 = +21,9%. У дужках для прогнозу - діапазон, який був у минулих івентах для цього місця.</p>
 </div>
 <div class="mc-card">
  <h2>Як росла межа раніше (це місце)</h2>
  <div class="mc-tabs" data-k="htabs"></div>
- <div class="mc-scroll"><table><thead><tr><th>День</th><th>Межа</th><th>Приріст, очки</th><th>До вчора, %</th><th>Частка фіналу</th></tr></thead><tbody data-k="hist"></tbody></table></div>
+ <div class="mc-scroll"><table><thead><tr><th>День</th><th>Межа</th><th>Приріст, очки</th><th>Межа до вчора, %</th><th>Приріст до вчорашнього приросту</th><th>Частка фіналу</th></tr></thead><tbody data-k="hist"></tbody></table></div>
 </div>
 </div>
 <p class="mc-note">Дані: hemero.ru, зібрано 23.11.2026. Межа останнього дня - остаточна. Для івентів 2024 року Hemero віддає лише одне місце, тому в модель вони не входять. Сценарії: сьогоднішню межу множимо на те, у скільки разів межа виросла до фіналу в кожному минулому івенті з того самого дня. Оптимістично - найменший із них, медіана - середній, песимістично - найбільший плюс запас (на 2-й день 7%, на 7-й 5%, на 10-й 2,5%). Запас підібрано так, щоб у перевірці на минулих івентах фінал жодного разу не вийшов вище песимістичного, крім першого дня.</p>
@@ -443,13 +444,13 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--dim);font
 <div class="mc-grid">
 <div class="mc-card">
  <h2>Цей івент: факт і прогноз по днях</h2>
- <div class="mc-scroll"><table><thead><tr><th>День</th><th>Дата</th><th>Межа</th><th>Приріст, очки</th><th>До вчора, %</th><th>Песимістично</th></tr></thead><tbody data-k="cur"></tbody></table></div>
- <p class="mc-note">Сірим - прогноз за медіаною. «Приріст» - скільки очок межа додала за день, «До вчора, %» - на скільки відсотків вона виросла від попереднього дня.</p>
+ <div class="mc-scroll"><table><thead><tr><th>День</th><th>Дата</th><th>Межа</th><th>Приріст, очки</th><th>Межа до вчора, %</th><th>Приріст до вчорашнього приросту</th><th>Песимістично</th></tr></thead><tbody data-k="cur"></tbody></table></div>
+ <p class="mc-note">Сірим - прогноз за медіаною. «Приріст» - скільки очок межа додала за день. «Межа до вчора» - на скільки відсотків виросла сама межа. «Приріст до вчорашнього приросту» - на скільки відсотків денний приріст більший (менший) за вчорашній: напр. 740 → 902 = +21,9%. У дужках для прогнозу - діапазон, який був у минулих івентах для цього місця.</p>
 </div>
 <div class="mc-card">
  <h2>Як росла межа раніше (це місце)</h2>
  <div class="mc-tabs" data-k="htabs"></div>
- <div class="mc-scroll"><table><thead><tr><th>День</th><th>Межа</th><th>Приріст, очки</th><th>До вчора, %</th><th>Частка фіналу</th></tr></thead><tbody data-k="hist"></tbody></table></div>
+ <div class="mc-scroll"><table><thead><tr><th>День</th><th>Межа</th><th>Приріст, очки</th><th>Межа до вчора, %</th><th>Приріст до вчорашнього приросту</th><th>Частка фіналу</th></tr></thead><tbody data-k="hist"></tbody></table></div>
 </div>
 </div>
 <p class="mc-note">Дані: hemero.ru, зібрано 23.11.2026. Межа останнього дня - остаточна. Для івентів 2024 року Hemero віддає лише одне місце, тому в модель вони не входять. Сценарії: сьогоднішню межу множимо на те, у скільки разів межа виросла до фіналу в кожному минулому івенті з того самого дня. Оптимістично - найменший із них, медіана - середній, песимістично - найбільший плюс запас (на 2-й день 7%, на 7-й 5%, на 10-й 2,5%). Запас підібрано так, щоб у перевірці на минулих івентах фінал жодного разу не вийшов вище песимістичного, крім першого дня.</p>
@@ -708,13 +709,19 @@ function calc(){
   $('expl').textContent=N===13?'Івент завершено: це остаточна межа.':N===0?'Перший день дуже неточний: прогноз має сенс з 3-4 дня, а впевнений - з 7-го.':N>=0?`Сьогоднішня межа зазвичай становить ${(share[N]*100).toFixed(1).replace('.',',')}% фінальної.`:'';
   const proj=F=>Array.from({length:14},(_,d)=>d<=N?v[d]:v[N]+(F-v[N])*(share[d]-share[N])/(1-share[N]));
   const cM=N>=0?proj(med):[],cL=N>=0?proj(lo):[],cH=N>=0?proj(hi):[];
-  $('cur').innerHTML=N<0?'<tr><td colspan="6">Немає даних</td></tr>':cM.map((x,d)=>{const prev=d?cM[d-1]:0,g=x-prev;
-    return `<tr class="${d>N?'mc-fc':''}"><td>Д${d+1}</td><td>${dateOf(d)}</td><td class="mc-v">${fmt(x)}</td><td>+${fmt(g)}</td><td>${d?pct(g/prev*100):'-'}</td><td>${d>N?fmt(cH[d]):''}</td></tr>`}).join('');
+  const GR=S.map(s=>{const gs=gains(s);return gs.map((g,d)=>d?(g/gs[d-1]-1)*100:null)});
+  const grRange=d=>{const a=GR.map(r=>r[d]);return '('+pct(Math.min(...a))+' … '+pct(Math.max(...a))+')'};
+  const gM=cM.map((x,d)=>d?x-cM[d-1]:x);
+  $('cur').innerHTML=N<0?'<tr><td colspan="7">Немає даних</td></tr>':cM.map((x,d)=>{const prev=d?cM[d-1]:0,g=gM[d];
+    const gg=d?pct((g/gM[d-1]-1)*100)+(d>N?' <small>'+grRange(d)+'</small>':''):'-';
+    return `<tr class="${d>N?'mc-fc':''}"><td>Д${d+1}</td><td>${dateOf(d)}</td><td class="mc-v">${fmt(x)}</td><td>+${fmt(g)}</td><td>${d?pct(g/prev*100):'-'}</td><td>${gg}</td><td>${d>N?fmt(cH[d]):''}</td></tr>`}).join('');
   $('htabs').innerHTML=EVS.map((e,i)=>`<button class="${i===histIdx?'mc-on':''}" data-i="${i}">${e.name}</button>`).join('')+`<button class="${histIdx===-1?'mc-on':''}" data-i="-1">Середнє</button>`;
   const hs=histIdx>=0?S[histIdx]:Array.from({length:14},(_,d)=>S.reduce((s,x)=>s+x[d],0)/S.length);
   const avgPct=d=>S.reduce((s,x)=>s+(x[d]-x[d-1])/x[d-1]*100,0)/S.length;
+  const avgGr=d=>GR.reduce((s,r)=>s+r[d],0)/GR.length;
   $('hist').innerHTML=hs.map((x,d)=>{const g=d?x-hs[d-1]:x;const p=d?(histIdx>=0?(g/hs[d-1]*100):avgPct(d)):null;
-    return `<tr><td>Д${d+1}</td><td>${fmt(x)}</td><td>+${fmt(g)}</td><td>${p===null?'-':pct(p)}</td><td>${(x/hs[13]*100).toFixed(1).replace('.',',')}%</td></tr>`}).join('');
+    const q=d?(histIdx>=0?GR[histIdx][d]:avgGr(d)):null;
+    return `<tr><td>Д${d+1}</td><td>${fmt(x)}</td><td>+${fmt(g)}</td><td>${p===null?'-':pct(p)}</td><td>${q===null?'-':pct(q)+(histIdx<0?' <small>'+grRange(d)+'</small>':'')}</td><td>${(x/hs[13]*100).toFixed(1).replace('.',',')}%</td></tr>`}).join('');
   drawChart(S,cM,cL,cH,N);
   try{localStorage.setItem(KEY,JSON.stringify({place,start:$('start').value,mode:$('mode').value,v}))}catch(e){}
 }
